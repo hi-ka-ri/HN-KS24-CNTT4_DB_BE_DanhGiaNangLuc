@@ -8,6 +8,6 @@ from showtimes s
 join movies m ON s.movie_id = m.id
 join rooms r ON s.room_id = r.id
 where s.start_time >= '2026-12-05 18:00:00'
-and s.start_time < '2026-12-05 23:59:59'
+and s.start_time < '2026-12-06 00:00:00'
 and s.available_seats > 0
 order by s.start_time asc, r.name asc;

@@ -29,7 +29,9 @@ CREATE TABLE showtimes (
     price           BIGINT    NOT NULL,
     available_seats INT       NOT NULL,
     CONSTRAINT fk_showtimes_movie FOREIGN KEY (movie_id) REFERENCES movies (id),
-    CONSTRAINT fk_showtimes_room  FOREIGN KEY (room_id)  REFERENCES rooms (id)
+    CONSTRAINT fk_showtimes_room  FOREIGN KEY (room_id)  REFERENCES rooms (id),
+    -- Chốt chặn cuối: dù code có sai thì CSDL cũng không cho số ghế còn lại xuống dưới 0.
+    CONSTRAINT ck_showtimes_available_seats CHECK (available_seats >= 0)
 );
 
 CREATE TABLE customers (
@@ -38,7 +40,8 @@ CREATE TABLE customers (
     email        VARCHAR(150) NOT NULL UNIQUE,
     phone        VARCHAR(15),
     member_level VARCHAR(10)  NOT NULL DEFAULT 'STANDARD',
-    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT ck_customers_member_level CHECK (member_level IN ('STANDARD', 'GOLD'))
 );
 
 CREATE TABLE bookings (
@@ -51,5 +54,7 @@ CREATE TABLE bookings (
     payment_ref  VARCHAR(50),
     created_at   TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_bookings_customer FOREIGN KEY (customer_id) REFERENCES customers (id),
-    CONSTRAINT fk_bookings_showtime FOREIGN KEY (showtime_id) REFERENCES showtimes (id)
+    CONSTRAINT fk_bookings_showtime FOREIGN KEY (showtime_id) REFERENCES showtimes (id),
+    CONSTRAINT ck_bookings_quantity CHECK (quantity > 0),
+    CONSTRAINT ck_bookings_status CHECK (status IN ('CONFIRMED', 'CANCELLED'))
 );

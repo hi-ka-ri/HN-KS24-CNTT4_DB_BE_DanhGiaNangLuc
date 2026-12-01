@@ -1,0 +1,17 @@
+package vn.rikkei.cinemabox.booking;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+/** Body của POST /api/bookings. */
+public record BookingRequest(
+        @NotNull(message = "customerId không được để trống")
+        Long customerId,
+
+        @NotNull(message = "showtimeId không được để trống")
+        Long showtimeId,
+
+        @NotNull(message = "quantity không được để trống")
+        @Min(value = 1, message = "quantity phải từ 1 trở lên")
+        Integer quantity) {
+}

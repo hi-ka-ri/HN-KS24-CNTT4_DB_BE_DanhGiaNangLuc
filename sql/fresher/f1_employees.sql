@@ -8,4 +8,4 @@ create table employees(
     constraint fk_employees_room_id foreign key (room_id) references rooms(id),
     salary bigint not null check(salary >= 4000000),
     hired_at timestamp not null default current_timestamp
-)
+);
