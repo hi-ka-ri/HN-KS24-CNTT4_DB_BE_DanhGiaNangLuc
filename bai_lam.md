@@ -1,8 +1,8 @@
 # Bài làm CinemaBox – Database + Backend
 
-Họ tên:
-Mã sinh viên:
-Lớp:
+Họ tên: Nguyễn Văn Ánh
+Mã sinh viên: PTIT 150
+Lớp: KS24 CNTT4
 
 ## Pha 1 (không dùng AI)
 
